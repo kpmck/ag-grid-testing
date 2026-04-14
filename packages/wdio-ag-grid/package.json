@@ -1,6 +1,6 @@
 {
   "name": "wdio-ag-grid",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "WebdriverIO helpers for interacting with AG Grid",
   "type": "module",
   "main": "src/index.js",

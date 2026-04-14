@@ -1,5 +1,11 @@
 # wdio-ag-grid
 
+## 2.0.0
+
+### Major Changes
+
+- 536d809: Added WDIO support
+
 ## 1.0.0
 
 ### Major Changes
