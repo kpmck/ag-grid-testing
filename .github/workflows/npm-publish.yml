@@ -2,8 +2,8 @@ name: Publish npm packages
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - "publish/v*"
 
 jobs:
   publish:
@@ -31,11 +31,18 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.npm_token }}
 
+      - name: Create version tag
+        run: |
+          version_tag="${GITHUB_REF_NAME#publish/}"
+          git tag "$version_tag"
+          git push origin "$version_tag"
+
       - name: Create GitHub release
         run: |
-          notes_file=".github/release-notes/${GITHUB_REF_NAME}.md"
+          version_tag="${GITHUB_REF_NAME#publish/}"
+          notes_file=".github/release-notes/${version_tag}.md"
           test -f "$notes_file"
-          gh release create "$GITHUB_REF_NAME" \
+          gh release create "$version_tag" \
             --verify-tag \
             --title "AG Grid v36 support" \
             --notes-file "$notes_file"
