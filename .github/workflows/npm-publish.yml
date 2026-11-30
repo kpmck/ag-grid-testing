@@ -1,15 +1,16 @@
 name: Publish npm packages
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - "v*"
 
 jobs:
   publish:
     name: Publish packages
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
 
     steps:
       - name: Checkout release
@@ -29,3 +30,14 @@ jobs:
         run: npm run release
         env:
           NODE_AUTH_TOKEN: ${{ secrets.npm_token }}
+
+      - name: Create GitHub release
+        run: |
+          notes_file=".github/release-notes/${GITHUB_REF_NAME}.md"
+          test -f "$notes_file"
+          gh release create "$GITHUB_REF_NAME" \
+            --verify-tag \
+            --title "AG Grid v36 support" \
+            --notes-file "$notes_file"
+        env:
+          GH_TOKEN: ${{ github.token }}
