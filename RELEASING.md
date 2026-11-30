@@ -34,7 +34,7 @@ npm run release
 ## GitHub Actions
 
 - `.github/workflows/ci.yml` runs the core, Cypress, Playwright, and WDIO test suites on pull requests and pushes to `main`.
-- `.github/workflows/npm-publish.yml` publishes versioned packages when a GitHub release is published.
+- `.github/workflows/npm-publish.yml` publishes versioned packages and creates a GitHub release when a `v*` tag is pushed.
 
 ## Manual Release Flow
 
@@ -46,4 +46,4 @@ npm run version-packages
 ```
 
 3. Commit and merge the version updates after CI passes.
-4. Publish a GitHub release for the merged version commit. The release workflow publishes the changed packages to npm using the repository's `npm_token` secret.
+4. Add release notes at `.github/release-notes/vX.Y.Z.md` and push the matching `vX.Y.Z` tag. The release workflow publishes the changed packages to npm using the repository's `npm_token` secret and creates the GitHub release.
