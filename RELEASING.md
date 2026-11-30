@@ -46,4 +46,5 @@ npm run version-packages
 ```
 
 3. Commit and merge the version updates after CI passes.
-4. Add release notes at `.github/release-notes/vX.Y.Z.md` and push a matching `publish/vX.Y.Z` branch. The release workflow publishes the changed packages to npm using the repository's `npm_token` secret, creates the `vX.Y.Z` tag, and creates the GitHub release.
+4. Configure each npm package to trust the GitHub Actions workflow `npm-publish.yml` in `kpmck/ag-grid-testing` with direct publishing enabled.
+5. Add release notes at `.github/release-notes/vX.Y.Z.md` and push a matching `publish/vX.Y.Z` branch. The release workflow publishes the changed packages through npm Trusted Publishing, creates the `vX.Y.Z` tag, and creates the GitHub release.
