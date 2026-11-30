@@ -5,7 +5,7 @@
   "main": "src/index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kpmck/cypress-ag-grid.git"
+    "url": "git+https://github.com/kpmck/ag-grid-testing.git"
   },
   "keywords": [
     "aggrid",
